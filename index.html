@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+        
+        :root{
+            --color_red: #D82028;
+            --color_black: #000000;
+            --color_night: #0D0D0D;
+            --color_jet: #353636;
+            --color_white: #FFFFFF;
+            --font_family_IBM_PLEX_MONO: "IBM Plex Mono", monospace;
+            --font_family_DOTO: "Doto", sans-serif;
+            --font_size_lg: 12rem;
+            --font_size_md: 2rem;
+            --font_size_sm: 1rem;
+    
+        }
+
+        body {
+          width: 100%;
+          height: 100dvh;
+          margin: 0;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-direction: column;
+          background-color: var(--color_black);
+          font-family: var(--font_family_IBM_PLEX_MONO);
+          box-sizing: border-box;
+        }
+      
+        header {
+            width: 50%;
+            height: 10%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+      
+        nav {
+          width: 30rem;
+          height: 50%;
+          background-color: var(--color_jet);
+          border-radius: 5px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+      
+        nav ul {
+          display: flex;
+          width: 100%;
+          justify-content: center;
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
+      
+        nav ul li {
+          width: 100%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+        }
+      
+        nav ul li a {
+          text-decoration: none;
+          color: var(--color_white);
+          font-family: var(--font_family_DOTO);
+          font-weight: bold;
+          font-size: var(--font_size_md);
+        }
+      
+
+      
+         main {
+          width: 100%;
+          height: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-around;
+          flex-direction: column;
+        }
+      
+        .proyecto{
+          width: 100%;
+          height: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: space-around;
+          flex-direction: column;
+        }
+      
+        span{
+          color: var(--color_white);
+        }
+      
+        .sistema_de_ecuaciones {
+          width: 300px;
+          height: 10rem;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+      
+        .div_simbolo{
+          width: 30%;
+          height: 100%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+      
+        .div_spans{
+          width: 70%;
+          height: 100%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+        }
+      
+        .sistema_de_ecuaciones div span{
+          font-size: var(--font_size_lg);
+        }
+      
+        .sistema_de_ecuaciones .divs_spans span{
+          font-size: var(--font_size_sm);
+        }
+
+
+    </style>
+
+</head>
+<body>
+
+    <header>
+      <nav>
+        <ul>
+          <li><a href="#">Equation generator</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <div class="proyecto">
+        <div class="div_buttons_generator_equiation_lineal_1">
+            <button class="button_generator_equiation_lineal_1" id="button_generator_equiation_lineal_1">
+                Generar sistema de ecuaciones 2x2
+            </button>
+        </div>
+
+        <div class="sistema_de_ecuaciones" id="sistema_de_ecuaciones">
+          <div class="div_simbolo">
+            <span>{</span>
+          </div>
+          <div class="divs_spans">
+            <span class="span_equiation_lineal_1" id="span_equiation_lineal_1"></span>
+            <br>
+            <span class="span_equiation_lineal_2" id="span_equiation_lineal_2"></span>
+          </div>
+      </div>
+        
+            
+        </div>
+
+        
+    
+  </main>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/mathjs@11/lib/browser/math.js"></script>
+    <script>
+
+        let button_generator_equiation_lineal_1 = document.getElementById("button_generator_equiation_lineal_1")
+        let span_equiation_lineal_1 = document.getElementById("span_equiation_lineal_1")
+        let span_equiation_lineal_2 = document.getElementById("span_equiation_lineal_2")
+
+        let operador_1 = numero_aleatorio(1, 2)
+        let coeficiente_x_1 = numero_aleatorio(1, 99)
+        let operador_2 = numero_aleatorio(1, 2)
+        let coeficiente_y_1 = numero_aleatorio(1, 99)
+        let operador_3 = numero_aleatorio(1, 2)
+        let resultado_1 = numero_aleatorio(1, 99)
+
+        let operador_4 = numero_aleatorio(1, 2)
+        let coeficiente_x_2 = numero_aleatorio(1, 99)
+        let operador_5 = numero_aleatorio(1, 2)
+        let coeficiente_y_2 = numero_aleatorio(1, 99)
+        let operador_6 = numero_aleatorio(1, 2)
+        let resultado_2 = numero_aleatorio(1, 99)
+
+        let equiation_1
+        let equiation_1_1
+        let equiation_1_2
+
+        let primer_termino_1
+        let primer_termino_2
+
+        let equiation_2
+
+        
+
+        function numero_aleatorio(min, max){
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        button_generator_equiation_lineal_1.addEventListener("click", generar_sistema)
+
+        function generar_sistema(){
+          if(operador_1 == 1){
+            operador_1 = ""
+
+          }else if(operador_1 == 2){
+            operador_1 = "-"
+
+          }
+
+          if(operador_2 == 1){
+            operador_2 = "+"
+
+          }else if(operador_2 == 2){
+            operador_2 = "-"
+
+          }
+
+          if(operador_3 == 1){
+            operador_3 = "+"
+
+          }else if(operador_3 == 2){
+            operador_3 = "-"
+
+          }
+
+          if(operador_4 == 1){
+            operador_4 = ""
+
+          }else if(operador_4 == 2){
+            operador_4 = "-"
+
+          }
+
+          if(operador_5 == 1){
+            operador_5 = "+"
+
+          }else if(operador_5 == 2){
+            operador_5 = "-"
+
+          }
+
+          if(operador_6 == 1){
+            operador_6 = "+"
+
+          }else if(operador_6 == 2){
+            operador_6 = "-"
+
+          }
+
+            equiation_1 = operador_1 + coeficiente_x_1 + "x" + operador_2 + coeficiente_y_1 + "y" + "=" + operador_3 + resultado_1
+            span_equiation_lineal_1.innerHTML = equiation_1
+            equiation_2 = operador_4 + coeficiente_x_2 + "x" + operador_5 + coeficiente_y_2 + "y" + "=" + operador_3 + resultado_2
+            span_equiation_lineal_2.innerHTML = equiation_2
+
+            resolver_sustitucion()
+        }
+
+        function resolver_sustitucion(){
+
+          let primera_variable_x_1 = "x"
+          let posicion_primera_variable_x_1 = equiation_1.indexOf(primera_variable_x_1)
+          primer_termino_1 = equiation_1.slice(0, posicion_primera_variable_x_1 + 1)
+          
+          if(primer_termino_1.slice(0,1) != "-"){
+            primer_termino_1 = "-" + primer_termino_1.slice(0) 
+
+          }else if(primer_termino_1.slice(0,1) == "-"){
+            primer_termino_1 = "+" + primer_termino_1.slice(1) 
+          }
+
+          equiation_1_1 = equiation_1.slice(posicion_primera_variable_x_1 + 1) + primer_termino_1
+
+          let primera_variable_y_1 = "y"
+          let posicion_primera_variable_y_1 = equiation_1_1.indexOf(primera_variable_y_1)
+          primer_termino_1_1 = equiation_1_1.slice(0, posicion_primera_variable_y_1)
+          
+          equiation_1_2_apoyo = equiation_1_1.slice(posicion_primera_variable_y_1) + ")" + "/" + primer_termino_1_1 
+          equiation_1_2 = equiation_1_2_apoyo.slice(0, 2) + "(" + equiation_1_2_apoyo.slice(2)
+          equiation_1_2_y = "(" + equiation_1_2.slice(2) + ")"
+
+          equiation_2_1 = equiation_2.replace("y", equiation_1_2_y)
+
+          let equiation_2_1_primera_variable = "x"
+          let equiation_2_1_primer_igual_1 = "="
+          let posicion_equiation_2_1_primera_variable = equiation_2_1.indexOf(equiation_2_1_primera_variable)
+          let posicion_equiation_2_1_primer_igual_1 = equiation_2_1.indexOf(equiation_2_1_primer_igual_1)
+          let equiation_2_1_operacion = equiation_2_1.slice(posicion_equiation_2_1_primera_variable  + 1, posicion_equiation_2_1_primer_igual_1)
+          let simbolo_para_cambio_equiation_2_1_operacion = "("
+          let posicion_simbolo_para_cambio_equiation_2_1_operacion = equiation_2_1_operacion.indexOf(simbolo_para_cambio_equiation_2_1_operacion)
+          let equiation_2_1_operacion_a_js = equiation_2_1_operacion.replace("(", "*")
+          equiation_2_1_operacion_a_js = equiation_2_1_operacion_a_js.slice(1)
+          equiation_2_1_operacion_a_js = equiation_2_1_operacion_a_js.slice(0, -1)
+          let simplificado_equiation_2_1_operacion_a_js = math.simplify(equiation_2_1_operacion_a_js)
+          let equiation_2_2 = equiation_2_1.slice(0, posicion_equiation_2_1_primera_variable) + simplificado_equiation_2_1_operacion_a_js + equiation_2_1.slice(posicion_equiation_2_1_primer_igual_1)
+          let equiation_2_1_primer_igual_2 = "="
+          let posicion_equiation_2_2_primer_igual_2 = equiation_2_2.indexOf(equiation_2_1_primer_igual_2)
+          let equiation_2_2_operacion = equiation_2_2.slice(0, posicion_equiation_2_2_primer_igual_2)
+          let simplificado_equiation_2_2_operacion_1 = math.simplify(equiation_2_2_operacion)
+          let simplificado_equiation_2_2_operacion_2 = math.simplify(simplificado_equiation_2_2_operacion_1)
+
+          alert(equiation_2_1)
+          alert(equiation_2_2)
+          alert(simplificado_equiation_2_2_operacion_1)
+          alert(simplificado_equiation_2_2_operacion_2)
+          
+          
+          
+        }
+
+
+
+        
+
+
+
+
+    </script>
+
+    
+</body>
+</html>
